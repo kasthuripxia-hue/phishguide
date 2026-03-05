@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>PhishGuard AI - Reports History</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&amp;family=Roboto:wght@300;400;500;700&amp;family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1313ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101022",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"],
+                        "heading": ["Orbitron"],
+                        "body": ["Roboto"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .font-heading {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .font-body {
+            font-family: 'Roboto', sans-serif;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+    <!-- Header Section -->
+    <header
+        class="border-b border-slate-200 dark:border-primary/20 bg-white dark:bg-background-dark/50 sticky top-0 z-10 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="bg-primary p-2 rounded-lg">
+                        <span class="material-symbols-outlined text-white">security</span>
+                    </div>
+                    <h1 class="font-heading text-xl font-bold tracking-wider text-primary dark:text-slate-100">
+                        PHISHGUARD AI</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button
+                        class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg transition-colors font-body text-sm font-medium">
+                        <span class="material-symbols-outlined text-sm">download</span>
+                        Export CSV
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Title & Stats Summary -->
+        <div class="mb-8">
+            <h2 class="font-heading text-2xl font-bold mb-4">REPORTS HISTORY</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white dark:bg-primary/10 border border-slate-200 dark:border-primary/30 p-4 rounded-xl">
+                    <p class="text-slate-500 dark:text-slate-400 text-xs font-body uppercase tracking-widest">Total
+                        Scans</p>
+                    <p class="text-2xl font-heading font-bold mt-1">1,284</p>
+                </div>
+                <div class="bg-white dark:bg-red-500/10 border border-slate-200 dark:border-red-500/30 p-4 rounded-xl">
+                    <p class="text-slate-500 dark:text-slate-400 text-xs font-body uppercase tracking-widest">Threats
+                        Blocked</p>
+                    <p class="text-2xl font-heading font-bold mt-1 text-red-500">142</p>
+                </div>
+                <div
+                    class="bg-white dark:bg-green-500/10 border border-slate-200 dark:border-green-500/30 p-4 rounded-xl">
+                    <p class="text-slate-500 dark:text-slate-400 text-xs font-body uppercase tracking-widest">Safe URLs
+                    </p>
+                    <p class="text-2xl font-heading font-bold mt-1 text-green-500">1,142</p>
+                </div>
+            </div>
+        </div>
+        <!-- Filter and Search Bar -->
+        <div class="flex flex-col md:flex-row gap-4 mb-6">
+            <div class="flex-1 relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <span class="material-symbols-outlined text-slate-400">search</span>
+                </div>
+                <input
+                    class="block w-full pl-10 pr-3 py-2.5 border border-slate-200 dark:border-primary/20 rounded-xl bg-white dark:bg-background-dark/50 focus:ring-2 focus:ring-primary focus:border-transparent font-body"
+                    placeholder="Search URL, snippets, or classification..." type="text" />
+            </div>
+            <div class="flex gap-2 overflow-x-auto pb-2 md:pb-0">
+                <button
+                    class="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-xl text-sm font-body whitespace-nowrap">
+                    All Risks
+                    <span class="material-symbols-outlined text-sm">expand_more</span>
+                </button>
+                <button
+                    class="flex items-center gap-2 bg-white dark:bg-background-dark border border-slate-200 dark:border-primary/20 px-4 py-2 rounded-xl text-sm font-body whitespace-nowrap hover:bg-slate-50 dark:hover:bg-primary/10">
+                    High Risk
+                </button>
+                <button
+                    class="flex items-center gap-2 bg-white dark:bg-background-dark border border-slate-200 dark:border-primary/20 px-4 py-2 rounded-xl text-sm font-body whitespace-nowrap hover:bg-slate-50 dark:hover:bg-primary/10">
+                    Medium Risk
+                </button>
+                <button
+                    class="flex items-center gap-2 bg-white dark:bg-background-dark border border-slate-200 dark:border-primary/20 px-4 py-2 rounded-xl text-sm font-body whitespace-nowrap hover:bg-slate-50 dark:hover:bg-primary/10">
+                    Low Risk
+                </button>
+            </div>
+        </div>
+        <!-- Reports Table -->
+        <div
+            class="bg-white dark:bg-background-dark/40 border border-slate-200 dark:border-primary/10 rounded-xl overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 dark:bg-primary/5 border-b border-slate-200 dark:border-primary/20">
+                            <th class="px-6 py-4 font-heading text-xs font-bold uppercase tracking-wider">Date &amp;
+                                Time</th>
+                            <th class="px-6 py-4 font-heading text-xs font-bold uppercase tracking-wider">URL / Snippet
+                            </th>
+                            <th class="px-6 py-4 font-heading text-xs font-bold uppercase tracking-wider text-center">
+                                Risk Score</th>
+                            <th class="px-6 py-4 font-heading text-xs font-bold uppercase tracking-wider">Classification
+                            </th>
+                            <th class="px-6 py-4 font-heading text-xs font-bold uppercase tracking-wider text-right">
+                                Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-primary/10 font-body">
+                        <!-- Row 1 -->
+                        <tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium">Oct 24, 2023</div>
+                                <div class="text-xs text-slate-500">14:22:10</div>
+                            </td>
+                            <td class="px-6 py-4 max-w-xs truncate">
+                                <div class="text-sm text-primary dark:text-blue-400 font-medium truncate">
+                                    https://secure-login.amazon-update-verify.com/auth</div>
+                                <div class="text-xs text-slate-500 italic truncate">"Please update your payment method
+                                    immediately..."</div>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <span
+                                    class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-400 font-bold text-sm border border-red-200 dark:border-red-500/40">98</span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2.5 py-1 rounded-full text-xs font-medium bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300">Phishing
+                                    Attack</span>
+                            </td>
+                            <td class="px-6 py-4 text-right whitespace-nowrap">
+                                <button class="text-slate-400 hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined">visibility</span>
+                                </button>
+                            </td>
+                        </tr>
+                        <!-- Row 2 -->
+                        <tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium">Oct 24, 2023</div>
+                                <div class="text-xs text-slate-500">11:05:45</div>
+                            </td>
+                            <td class="px-6 py-4 max-w-xs truncate">
+                                <div class="text-sm text-primary dark:text-blue-400 font-medium truncate">
+                                    https://github.com/settings/security</div>
+                                <div class="text-xs text-slate-500 italic truncate">"GitHub Security Dashboard"</div>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <span
+                                    class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-green-100 dark:bg-green-500/20 text-green-600 dark:text-green-400 font-bold text-sm border border-green-200 dark:border-green-500/40">02</span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300">Safe/Verified</span>
+                            </td>
+                            <td class="px-6 py-4 text-right whitespace-nowrap">
+                                <button class="text-slate-400 hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined">visibility</span>
+                                </button>
+                            </td>
+                        </tr>
+                        <!-- Row 3 -->
+                        <tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium">Oct 23, 2023</div>
+                                <div class="text-xs text-slate-500">09:12:00</div>
+                            </td>
+                            <td class="px-6 py-4 max-w-xs truncate">
+                                <div class="text-sm text-primary dark:text-blue-400 font-medium truncate">
+                                    https://bit.ly/3kX9sPq</div>
+                                <div class="text-xs text-slate-500 italic truncate">"Shortened link from unknown
+                                    sender..."</div>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <span
+                                    class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-yellow-100 dark:bg-yellow-500/20 text-yellow-600 dark:text-yellow-400 font-bold text-sm border border-yellow-200 dark:border-yellow-500/40">65</span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300">Suspicious</span>
+                            </td>
+                            <td class="px-6 py-4 text-right whitespace-nowrap">
+                                <button class="text-slate-400 hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined">visibility</span>
+                                </button>
+                            </td>
+                        </tr>
+                        <!-- Row 4 -->
+                        <tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium">Oct 22, 2023</div>
+                                <div class="text-xs text-slate-500">22:45:12</div>
+                            </td>
+                            <td class="px-6 py-4 max-w-xs truncate">
+                                <div class="text-sm text-primary dark:text-blue-400 font-medium truncate">
+                                    https://paypal.customer-support.net/dispute</div>
+                                <div class="text-xs text-slate-500 italic truncate">"Your account has been
+                                    restricted..."</div>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <span
+                                    class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-400 font-bold text-sm border border-red-200 dark:border-red-500/40">92</span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span
+                                    class="px-2.5 py-1 rounded-full text-xs font-medium bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300">Phishing
+                                    Attack</span>
+                            </td>
+                            <td class="px-6 py-4 text-right whitespace-nowrap">
+                                <button class="text-slate-400 hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined">visibility</span>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <!-- Pagination -->
+            <div
+                class="px-6 py-4 bg-slate-50 dark:bg-primary/5 border-t border-slate-200 dark:border-primary/20 flex items-center justify-between">
+                <span class="text-xs font-body text-slate-500 dark:text-slate-400">Showing 1 to 4 of 1,284
+                    results</span>
+                <div class="flex gap-2">
+                    <button
+                        class="p-1 rounded border border-slate-200 dark:border-primary/20 hover:bg-white dark:hover:bg-primary/20 transition-colors disabled:opacity-50"
+                        disabled="">
+                        <span class="material-symbols-outlined text-sm">chevron_left</span>
+                    </button>
+                    <button
+                        class="p-1 rounded border border-slate-200 dark:border-primary/20 hover:bg-white dark:hover:bg-primary/20 transition-colors">
+                        <span class="material-symbols-outlined text-sm">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Bottom Navigation Bar -->
+    <nav
+        class="border-t border-slate-200 dark:border-primary/20 bg-white dark:bg-background-dark/80 sticky bottom-0 z-10 backdrop-blur-md">
+        <div class="max-w-md mx-auto flex h-16">
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors"
+                href="#">
+                <span class="material-symbols-outlined">shield</span>
+                <p class="text-[10px] font-bold uppercase font-heading tracking-tighter">Scan</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+                <span class="material-symbols-outlined fill-1">history</span>
+                <p class="text-[10px] font-bold uppercase font-heading tracking-tighter">History</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors"
+                href="#">
+                <span class="material-symbols-outlined">analytics</span>
+                <p class="text-[10px] font-bold uppercase font-heading tracking-tighter">Analytics</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors"
+                href="#">
+                <span class="material-symbols-outlined">settings</span>
+                <p class="text-[10px] font-bold uppercase font-heading tracking-tighter">Settings</p>
+            </a>
+        </div>
+    </nav>
+</body>
+
+</html>

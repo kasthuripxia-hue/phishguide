@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>PhishGuard AI - Secure Login</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1313ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0B0F1A",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "heading": ["Orbitron", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .grid-bg {
+            background-image: linear-gradient(to right, rgba(19, 19, 236, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(19, 19, 236, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+    <div class="grid-bg fixed inset-0 pointer-events-none"></div>
+    <header class="relative z-10 flex items-center justify-between p-6">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                <span class="material-symbols-outlined text-white">shield_person</span>
+            </div>
+            <span class="font-heading text-xl tracking-wider text-slate-100">PHISHGUARD AI</span>
+        </div>
+        <div class="hidden md:block">
+            <span class="text-slate-400 text-sm">Threat Intelligence Network v4.2</span>
+        </div>
+    </header>
+    <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-12">
+        <div
+            class="w-full max-w-[440px] bg-slate-900/40 backdrop-blur-xl border border-slate-800 p-8 rounded-xl shadow-2xl">
+            <div class="text-center mb-8">
+                <h1 class="font-heading text-2xl md:text-3xl text-white mb-2">SECURE ACCESS</h1>
+                <p class="text-slate-400 text-sm">Authorized personnel only. Identity verification required.</p>
+            </div>
+            <form class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Email Address</label>
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-[20px]">mail</span>
+                        <input
+                            class="w-full bg-slate-950/50 border border-slate-700 rounded-lg py-3.5 pl-12 pr-4 text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-slate-600"
+                            placeholder="name@company.ai" type="email" />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Security Token / Password</label>
+                    <div class="relative flex items-center">
+                        <span
+                            class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-[20px]">lock</span>
+                        <input
+                            class="w-full bg-slate-950/50 border border-slate-700 rounded-l-lg py-3.5 pl-12 pr-12 text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-slate-600"
+                            placeholder="••••••••••••" type="password" />
+                        <button class="absolute right-0 h-full px-4 text-slate-500 hover:text-primary transition-colors"
+                            type="button">
+                            <span class="material-symbols-outlined">visibility</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between text-xs sm:text-sm">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input class="rounded border-slate-700 bg-slate-950 text-primary focus:ring-primary"
+                            type="checkbox" />
+                        <span class="text-slate-400">Remember device</span>
+                    </label>
+                    <a class="text-primary hover:underline font-medium" href="#">Reset Access?</a>
+                </div>
+                <button
+                    class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-lg transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2 group"
+                    type="button" onclick="window.location.href='analyze.html'">
+                    AUTHENTICATE
+                    <span
+                        class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </form>
+            <div class="mt-10 pt-8 border-t border-slate-800">
+                <p class="text-center text-slate-500 text-sm mb-4">Urgent threat to report?</p>
+                <button
+                    class="w-full bg-slate-800/50 hover:bg-slate-800 border border-slate-700 text-slate-200 py-3 rounded-lg flex items-center justify-center gap-2 transition-all">
+                    <span class="material-symbols-outlined text-red-500">report_gmailerrorred</span>
+                    Report Phishing Without Login
+                </button>
+            </div>
+        </div>
+    </main>
+    <footer
+        class="relative z-10 p-6 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] md:text-xs text-slate-600 font-heading tracking-widest uppercase">
+        <div class="flex items-center gap-6">
+            <span>© 2024 PhishGuard Intelligence</span>
+            <a class="hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+            <a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+        </div>
+        <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+            Global Node Status: Optimal
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>PhishGuard AI Analysis</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@700&amp;family=Roboto:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1313ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101022",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "header": ["Orbitron", "sans-serif"],
+                        "report": ["Roboto", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .font-header {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .font-report {
+            font-family: 'Roboto', sans-serif;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+        <!-- Header -->
+        <header
+            class="flex items-center bg-background-light dark:bg-background-dark p-4 border-b border-slate-200 dark:border-primary/20 sticky top-0 z-10">
+            <div
+                class="flex size-10 shrink-0 items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-primary/20 cursor-pointer">
+                <span class="material-symbols-outlined text-slate-900 dark:text-slate-100">arrow_back</span>
+            </div>
+            <h2
+                class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight flex-1 text-center font-header tracking-wider">
+                PHISHGUARD AI</h2>
+            <div class="flex size-10 items-center justify-end">
+                <button
+                    class="flex items-center justify-center rounded-lg h-10 w-10 hover:bg-slate-200 dark:hover:bg-primary/20">
+                    <span class="material-symbols-outlined text-slate-900 dark:text-slate-100">share</span>
+                </button>
+            </div>
+        </header>
+        <main class="flex-1 p-4 max-w-2xl mx-auto w-full">
+            <!-- Risk Score Section -->
+            <div
+                class="flex flex-col gap-6 p-6 bg-white dark:bg-primary/10 rounded-xl border border-slate-200 dark:border-primary/20 shadow-xl mb-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium uppercase tracking-widest">
+                            Threat Level</p>
+                        <h1 class="text-red-600 dark:text-red-500 font-header text-3xl mt-1">PHISHING DETECTED</h1>
+                    </div>
+                    <div class="bg-red-600/10 border border-red-600/30 px-3 py-1 rounded-full">
+                        <span class="text-red-600 dark:text-red-400 text-xs font-bold uppercase">Critical</span>
+                    </div>
+                </div>
+                <!-- Gauge -->
+                <div class="relative pt-4">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-xs font-report font-medium text-slate-500 dark:text-slate-400">0</span>
+                        <span class="text-xs font-report font-medium text-slate-500 dark:text-slate-400">RISK SCORE:
+                            92/100</span>
+                        <span class="text-xs font-report font-medium text-slate-500 dark:text-slate-400">100</span>
+                    </div>
+                    <div class="h-4 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-yellow-500 via-orange-500 to-red-600"
+                            style="width: 92%;"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Domain Info -->
+            <div class="mb-6">
+                <h3 class="font-header text-sm text-primary mb-3 uppercase tracking-tighter">Domain Information</h3>
+                <div
+                    class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-primary/10 font-report">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <p class="text-[10px] text-slate-500 uppercase">Domain</p>
+                            <p class="text-sm font-medium text-red-500">paypa1-security-update.com</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-[10px] text-slate-500 uppercase">Registered</p>
+                            <p class="text-sm">2 days ago</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-[10px] text-slate-500 uppercase">IP Address</p>
+                            <p class="text-sm">185.234.11.82</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-[10px] text-slate-500 uppercase">Location</p>
+                            <p class="text-sm" data-location="Unknown">Unknown (Proxy Detected)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Detected Indicators -->
+            <div class="mb-6">
+                <h3 class="font-header text-sm text-primary mb-3 uppercase tracking-tighter">Detected Indicators</h3>
+                <div class="space-y-2">
+                    <div
+                        class="flex items-center gap-3 bg-white dark:bg-slate-900 p-3 rounded-lg border-l-4 border-red-500 dark:border-red-600 shadow-sm">
+                        <span class="material-symbols-outlined text-red-500">error</span>
+                        <span class="text-sm font-report">Typosquatting: "paypa1" vs official "paypal"</span>
+                    </div>
+                    <div
+                        class="flex items-center gap-3 bg-white dark:bg-slate-900 p-3 rounded-lg border-l-4 border-red-500 dark:border-red-600 shadow-sm">
+                        <span class="material-symbols-outlined text-red-500">schedule</span>
+                        <span class="text-sm font-report">Low Domain Age (Newly Registered)</span>
+                    </div>
+                    <div
+                        class="flex items-center gap-3 bg-white dark:bg-slate-900 p-3 rounded-lg border-l-4 border-yellow-500 shadow-sm">
+                        <span class="material-symbols-outlined text-yellow-500">no_encryption</span>
+                        <span class="text-sm font-report">DV SSL Certificate with mismatched owner</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Suspicious Keywords -->
+            <div class="mb-8">
+                <h3 class="font-header text-sm text-primary mb-3 uppercase tracking-tighter">Suspicious Keywords</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span
+                        class="px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-full text-xs font-report font-medium border border-red-200 dark:border-red-800">Verify
+                        Identity</span>
+                    <span
+                        class="px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-full text-xs font-report font-medium border border-red-200 dark:border-red-800">Account
+                        Locked</span>
+                    <span
+                        class="px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-full text-xs font-report font-medium border border-red-200 dark:border-red-800">Immediate
+                        Action</span>
+                    <span
+                        class="px-3 py-1 bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-full text-xs font-report font-medium border border-slate-300 dark:border-slate-700">Billing
+                        Update</span>
+                </div>
+            </div>
+            <!-- Recommended Action -->
+            <div class="flex flex-col gap-3">
+                <button
+                    class="w-full bg-primary hover:bg-primary/90 text-white font-header py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined">block</span>
+                    BLOCK DOMAIN PERMANENTLY
+                </button>
+                <button
+                    class="w-full bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-report py-3 rounded-xl font-medium">
+                    View Technical Report
+                </button>
+            </div>
+        </main>
+        <!-- Bottom Navigation -->
+        <nav
+            class="sticky bottom-0 border-t border-slate-200 dark:border-primary/20 bg-background-light dark:bg-background-dark px-4 pb-6 pt-2">
+            <div class="flex gap-2 max-w-2xl mx-auto">
+                <a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500"
+                    href="#">
+                    <span class="material-symbols-outlined">shield</span>
+                    <p class="text-[10px] font-medium uppercase tracking-tighter">Scan</p>
+                </a>
+                <a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+                    <span class="material-symbols-outlined">description</span>
+                    <p class="text-[10px] font-medium uppercase tracking-tighter">Reports</p>
+                </a>
+                <a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500"
+                    href="#">
+                    <span class="material-symbols-outlined">lock</span>
+                    <p class="text-[10px] font-medium uppercase tracking-tighter">Vault</p>
+                </a>
+                <a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500"
+                    href="#">
+                    <span class="material-symbols-outlined">settings</span>
+                    <p class="text-[10px] font-medium uppercase tracking-tighter">Settings</p>
+                </a>
+            </div>
+        </nav>
+    </div>
+</body>
+
+</html>
